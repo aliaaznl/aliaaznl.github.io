@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nur Iman Alia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#1f6fd1,#0f2f63);--shade:light-dark(#15559f,#081c3e);
+--grass:light-dark(#6cc24a,#2c6a36);--forest:light-dark(#3d8f3a,#1d4a27);
+--sand:light-dark(#f4d98c,#8c7b4c);--lite:light-dark(#fff6cf,#b7a873);
+--fog:light-dark(#5d8fd6,#1f4a85);--rock:light-dark(#b39a74,#6f5d45);--rockd:light-dark(#86704f,#4b3f30);
+--pagesand:light-dark(#f6e3a6,#2e2817);
+--card:light-dark(#fffdf6,#1a2036);--ink:light-dark(#18181f,#f2eee3);--soft:light-dark(#4a4a58,#c4c0b4);
+--edge:light-dark(#18181f,#e9e3d3);--tag:light-dark(#e6effc,#26304d);
+--ongrass:light-dark(#0f1f0e,#f2eee3);--onsand:light-dark(#2a200c,#f2eee3);--coral:#ff5a4f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Pixelify Sans',system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:24px;font-weight:700}
+svg{display:block;width:100%;height:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.waves{background-color:var(--sea);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' fill-opacity='.16'%3E%3Crect x='8' y='12' width='12' height='3'/%3E%3Crect x='20' y='9' width='6' height='3'/%3E%3Crect x='58' y='44' width='12' height='3'/%3E%3Crect x='70' y='41' width='6' height='3'/%3E%3C/g%3E%3C/svg%3E");color:#fff}
+.grass{background:var(--grass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60' shape-rendering='crispEdges'%3E%3Cg fill='%23000' fill-opacity='.08'%3E%3Crect x='10' y='14' width='3' height='6'/%3E%3Crect x='14' y='11' width='3' height='9'/%3E%3Crect x='18' y='15' width='3' height='5'/%3E%3Crect x='52' y='44' width='3' height='6'/%3E%3Crect x='56' y='41' width='3' height='9'/%3E%3C/g%3E%3C/svg%3E");color:var(--ongrass)}
+.sand{background:var(--pagesand);color:var(--onsand)}
+.box{background:var(--card);color:var(--ink);margin:4px;box-shadow:0 -4px 0 var(--edge),0 4px 0 var(--edge),-4px 0 0 var(--edge),4px 0 0 var(--edge),10px 12px 0 2px rgba(0,0,0,.22)}
+.box:target{--edge:var(--coral)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;font:700 19px 'Pixelify Sans',sans-serif;background:var(--coral);color:#18181f;text-decoration:none;border:0;cursor:pointer;box-shadow:0 -3px 0 #18181f,0 3px 0 #18181f,-3px 0 0 #18181f,3px 0 0 #18181f,5px 6px 0 1px rgba(0,0,0,.25)}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:active{transform:translate(2px,2px)}
+.btn.alt{background:#fff}
+.btn.sm{min-height:40px;padding:0 14px;font-size:16px}
+/* HUD */
+.hud{background:#18181f;color:#fff;display:flex;align-items:center;gap:16px;padding:6px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 20px 'Pixelify Sans',sans-serif;flex:none;min-height:44px}
+.logo span{width:24px}
+.scroll{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+.scroll a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;color:#fff;text-decoration:none;font:600 17px 'Pixelify Sans',sans-serif}
+.scroll a:hover{color:var(--coral)}
+@media(min-width:900px){.hud{position:sticky;top:0;z-index:9}}
+@media(max-width:600px){.hud{flex-wrap:wrap;gap:0}.scroll{margin-left:0;width:100%}}
+/* hero */
+.hero-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:center}
+.player{padding:clamp(22px,3vw,36px)}
+.player h1{font-size:clamp(44px,6vw,76px);font-weight:700;line-height:1}
+.full{font:500 17px 'Pixelify Sans',sans-serif;color:var(--soft);margin:8px 0 16px}
+.stats{display:grid;gap:8px;margin:18px 0 22px}
+.stats div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding-top:8px;border-top:2px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
+.stats dt{font:600 16px 'Pixelify Sans',sans-serif;color:var(--soft)}
+.stats dd{margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:16px}
+.hint{margin:18px 0 0;font-size:14px;color:var(--soft)}
+.fig{position:relative;min-height:clamp(440px,62vw,640px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;width:44px;height:44px;transform:translate(-12px,-40px);text-decoration:none;color:var(--ink)}
+.pin .sp{position:absolute;left:8px;bottom:4px;width:30px}
+.nm{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--card);padding:4px 8px;font:600 14px/1.2 'Pixelify Sans',sans-serif;box-shadow:0 -2px 0 var(--edge),0 2px 0 var(--edge),-2px 0 0 var(--edge),2px 0 0 var(--edge)}
+.pin.r .nm{left:38px}
+.pin.l .nm{right:42px}
+.pin.on .nm,.pin:hover .nm{background:var(--coral);color:#18181f}
+.arrow{position:absolute;width:21px;transform:translate(-10px,-54px);animation:bob .9s steps(2) infinite;pointer-events:none}
+@keyframes bob{50%{translate:0 -6px}}
+@media(prefers-reduced-motion:reduce){.arrow{animation:none}html{scroll-behavior:auto}}
+@media(max-width:680px){.hero-grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}}
+/* sections */
+.sec-head{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:34px;max-width:900px}
+.sec-head .ico{width:48px;margin-top:2px}
+.sec-head p{margin:10px 0 0;max-width:70ch}
+.quests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.quest{padding:22px 24px}
+.stage{display:inline-flex;align-items:center;gap:8px;font:600 15px 'Pixelify Sans',sans-serif;background:var(--coral);color:#18181f;padding:4px 10px}
+.stage span{width:16px}
+.quest h3{margin:12px 0 4px}
+.who{color:var(--soft);margin:0 0 12px;font-size:15px}
+.pts{margin:0 0 18px;padding-left:20px;list-style:square}
+.pts li{margin:6px 0}
+.pts li::marker{color:var(--coral)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tags li{font:500 14px/1 'Pixelify Sans',sans-serif;padding:6px 8px;background:var(--tag);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--edge) 30%,transparent)}
+.ids{margin-top:36px}
+@media(min-width:980px){.ids .pts{columns:2;column-gap:36px}.ids .pts li{break-inside:avoid;margin-top:0}}
+@media(max-width:860px){.quests{grid-template-columns:minmax(0,1fr)}}
+.carts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.cart{display:flex;flex-direction:column}
+.lab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:4px solid var(--edge);color:#18181f}
+.lab .art{width:60px}
+.lab .date{font:600 16px 'Pixelify Sans',sans-serif}
+.c1 .lab{background:#ffc93c}.c2 .lab{background:#ff9a8c}.c3 .lab{background:#ffb8cc}.c4 .lab{background:#ffbe73}.c5 .lab{background:#9cc8ff}
+.cb{padding:18px 22px 22px}
+.cb h3{margin-bottom:4px}
+.w2{grid-column:span 2}
+@media(min-width:981px){.w2{flex-direction:row}.w2 .lab{flex-direction:column;justify-content:center;border-bottom:0;border-right:4px solid var(--edge);min-width:170px}.w2 .lab .art{width:84px}.w2 .pts{columns:2;column-gap:32px}.w2 .pts li{break-inside:avoid;margin-top:0}}
+@media(max-width:980px){.carts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.carts{grid-template-columns:minmax(0,1fr)}.w2{grid-column:auto}}
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.slots{padding:18px 20px 20px}
+.slots h3{font-size:20px;margin-bottom:14px}
+.items{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.items li{padding:7px 10px;background:var(--tag);font-size:15px;line-height:1.2;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--edge) 30%,transparent)}
+@media(max-width:1060px){.inv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.inv{grid-template-columns:minmax(0,1fr)}}
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.badge{display:flex;gap:16px;padding:18px 20px;align-items:flex-start}
+.badge .art{width:48px;flex:none}
+.badge h3{font-size:20px;margin:2px 0 6px}
+.badge p{margin:0;color:var(--soft)}
+@media(max-width:900px){.ach{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ach{grid-template-columns:minmax(0,1fr)}}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:clamp(24px,3.5vw,44px);align-items:center}
+.end p{margin:14px 0 0;max-width:46ch}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.links li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:44px}
+.links b{font:600 16px 'Pixelify Sans',sans-serif;width:80px;color:var(--soft)}
+.links a{color:var(--ink);font-weight:500;overflow-wrap:anywhere;text-underline-offset:3px}
+@media(max-width:760px){.end{grid-template-columns:minmax(0,1fr)}}
+.foot{background:#18181f;color:#e9e3d3;padding:18px max(5vw,16px);font-size:14px}
+.foot p{margin:0 auto;max-width:1240px}
+</style>
+</head>
+<body id="top">
+<header class="hud">
+  <a class="logo" href="#top"><span data-art="flag"></span>Iman Alia</a>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#map">Map</a><a href="#quests">Quests</a><a href="#side">Side quests</a><a href="#skills">Inventory</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="band waves" id="map">
+  <div class="wrap hero-grid">
+    <div class="box player">
+      <h1>Nur Iman Alia</h1>
+      <p class="full">Nur Iman Alia binti Zainal Azlan</p>
+      <p>I build web, mobile and GIS systems end to end, from the database and API to the map on screen. At Geoinfo Services I work on production GIS for three Malaysian local councils and RISDA. Outside work I've built apps in AI, health tech, finance and learning.</p>
+      <dl class="stats">
+        <div><dt>Class</dt><dd>Programmer, Geoinfo Services Sdn. Bhd., since April 2026</dd></div>
+        <div><dt>Base</dt><dd>Shah Alam, Selangor</dd></div>
+        <div><dt>Main stack</dt><dd>React, TypeScript, Laravel, Flutter, PostgreSQL/PostGIS</dd></div>
+      </dl>
+      <div class="cta"><a class="btn" href="#quests">Press start</a><a class="btn alt" href="#contact">Contact</a></div>
+      <p class="hint">Each flag on the map is a stage I've worked on. Pick one to jump to it.</p>
+    </div>
+    <div class="fig"><svg id="mapsvg" shape-rendering="crispEdges" role="img" aria-label="Pixel map of Peninsular Malaysia marking Kulim, Taiping, Ipoh, Tapah and Kuala Lumpur"></svg><div class="pins" id="pins"></div></div>
+  </div>
+</section>
+
+<section class="band grass" id="quests">
+  <div class="wrap">
+    <div class="sec-head"><span class="ico" data-art="flag"></span><div><h2>Main quests: GIS for three councils and RISDA</h2><p>All at Geoinfo Services, built with React 18, TypeScript, Laravel 13, Flutter (Dart), PostgreSQL/PostGIS, Microsoft SQL Server, GeoServer (WMS/WFS/REST), MapLibre GL, QGIS/QField, ArcGIS, Firebase and Tailwind CSS.</p></div></div>
+    <div class="quests">
+      <article class="box quest" id="taiping">
+        <span class="stage"><span data-art="flag"></span>Taiping, Perak</span>
+        <h3>GIS Taiping</h3>
+        <p class="who">Majlis Perbandaran Taiping (MPT)</p>
+        <ul class="pts">
+          <li>Built a full-stack municipal web GIS from scratch (React + TypeScript frontend, Laravel REST API, PostGIS data served through GeoServer WMS/WFS), letting planners view and query 22 layers such as land use, lots, roads and boundaries on one map.</li>
+          <li>Developed the map tools: one search across all layers with Google Places and Nominatim geocoding, buffer analysis, drawing and measuring, map printing, KML/GeoJSON import, and Mapillary street view that moves with the map.</li>
+          <li>Implemented Active Directory (LDAP) login, custom roles with per-menu permissions, emailed account invites, password reset and a full audit trail of user actions.</li>
+          <li>Hardened security with token authentication on every API route, rate limiting, privilege-escalation guards, security headers and an authenticated GeoServer proxy; tuned WMS tiling and caching for faster map loads.</li>
+          <li>Built dashboards with PDF/Word/Excel report exports, deployed to Windows Server IIS, and wrote the UAT/FAT test scripts, user manual and system development report.</li>
+        </ul>
+        <ul class="tags"><li>React</li><li>TypeScript</li><li>Laravel</li><li>PostGIS</li><li>GeoServer</li><li>LDAP</li><li>Windows Server IIS</li></ul>
+      </article>
+      <article class="box quest" id="kulim">
+        <span class="stage"><span data-art="flag"></span>Kulim, Kedah</span>
+        <h3>GIS Kulim Hi-Tech</h3>
+        <p class="who">Kulim Hi-Tech Park Local Authority (PBT Kulim Hi-Tech)</p>
+        <ul class="pts">
+          <li>Grew the platform into a five-module system (Planning, Property Tax, Licensing, Engineering/Infrastructure, Administration) with module-specific dashboards, layers and roles across 48 API endpoints.</li>
+          <li>Integrated the council's Property Tax API through a scheduled daily sync that links tax arrears to land parcels by account number and colours map points by arrears.</li>
+          <li>Built a field-data pipeline with QGIS, QField and QFieldCloud, using Python (PyQGIS) scripts that generate each module's QGIS project from the web app's layer list, plus database rules so licences and lots can be maintained directly in QGIS.</li>
+          <li>Streamed live CCTV feeds into the map through a go2rtc (HLS) relay behind an authenticated Laravel endpoint.</li>
+          <li>Imported Esri File Geodatabase data into PostGIS (coded values resolved to text across 21 layers), wrote GeoServer SLD styles and PowerShell deployment scripts, and authored the URS, SRS, SDS, UAT/FAT scripts and per-module user manuals.</li>
+        </ul>
+        <ul class="tags"><li>Laravel</li><li>React</li><li>PostGIS</li><li>QGIS / PyQGIS</li><li>QFieldCloud</li><li>go2rtc</li><li>GeoServer SLD</li><li>PowerShell</li></ul>
+      </article>
+      <article class="box quest" id="ipoh">
+        <span class="stage"><span data-art="flag"></span>Ipoh, Perak</span>
+        <h3>GIS MBI</h3>
+        <p class="who">Majlis Bandaraya Ipoh (MBI)</p>
+        <ul class="pts">
+          <li>Adapted the Kulim codebase into a GIS for Ipoh City Council (Planning and system administration) with 57 API endpoints.</li>
+          <li>Built a Laravel Artisan data pipeline that imports Esri File Geodatabase layers into PostGIS via ogr2ogr in a single transaction, renames tables to the MS1759 standard, publishes layers and styles to GeoServer through its REST API, and recalculates geodesic areas that are more than 1% off.</li>
+          <li>Built an admin layer-management screen where new PostGIS tables publish to GeoServer automatically and attribute edits save straight to PostGIS with the map tile cache cleared.</li>
+          <li>Traced map tiles that loaded 2 to 3 times slower to GDM2000 (EPSG:4742) reprojection and fixed it in the GeoServer configuration.</li>
+        </ul>
+        <ul class="tags"><li>Laravel Artisan</li><li>GDAL / ogr2ogr</li><li>PostGIS</li><li>GeoServer REST</li><li>MS1759</li></ul>
+      </article>
+      <article class="box quest" id="risda">
+        <span class="stage"><span data-art="flag"></span>Nationwide, from Kuala Lumpur</span>
+        <h3>RISDA SmartMap</h3>
+        <p class="who">Rubber Industry Smallholders Development Authority (RISDA)</p>
+        <ul class="pts">
+          <li>Contributed to the upgrade of RISDA's national GIS system (modular Laravel 13, SQL Server, ArcGIS) serving about 1,000 officers from headquarters to station level.</li>
+          <li>Built the RPG (rubber-tree disease treatment) module end to end: migrated the standalone Angular + Laravel portal into the modular system, with a multi-level approval workflow, case assignment to contractors, office-scoped access, reports and official PDF forms with captured signatures.</li>
+          <li>Built user management with per-module roles and access for web and mobile, IC-number login, account sync with the RISDA Staff API, and an audit trail.</li>
+          <li>Developed a Flutter app, later unified into one RISDA SmartMap app for the RPG, PPSKG and Agronomi modules, with single sign-on, Firebase push notifications, GPS site checks, offline mode with encrypted storage, and Android/iOS builds through Codemagic CI.</li>
+          <li>Wrote a migration command that moved live data from SQLite to SQL Server, and contributed to a PHPUnit suite of more than 2,800 tests.</li>
+        </ul>
+        <ul class="tags"><li>Laravel 13</li><li>SQL Server</li><li>ArcGIS</li><li>Flutter</li><li>Firebase</li><li>Codemagic CI</li><li>PHPUnit</li></ul>
+      </article>
+    </div>
+    <article class="box quest ids" id="ids">
+      <span class="stage"><span data-art="flag"></span>Earlier quest: September 2025 to January 2026</span>
+      <h3>Process Automation Engineer Intern</h3>
+      <p class="who">IDS Medical Systems (M) Sdn. Bhd.</p>
+      <ul class="pts">
+        <li>Built and maintained online form automation solutions using JavaScript and Power Automate, leveraging SharePoint REST APIs for dynamic CRUD operations to manage end-to-end lifecycle states.</li>
+        <li>Implemented sequential approval workflows with configurable routing and automated status updates for full traceability.</li>
+        <li>Developed automated email notification logic in Power Automate to ensure timely handoffs and reduce reliance on manual follow-ups.</li>
+        <li>Designed reusable frontend templates so non-technical staff could maintain forms without a developer, keeping the user experience consistent.</li>
+      </ul>
+      <ul class="tags"><li>JavaScript</li><li>jQuery</li><li>HTML/CSS</li><li>Power Automate</li><li>SharePoint Online (Lists)</li><li>RESTful APIs</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="band sand" id="side">
+  <div class="wrap">
+    <div class="sec-head"><span class="ico" data-art="star"></span><div><h2>Side quests: five apps across AI, health, finance and learning</h2><p>Hands-on projects, from a Spring Boot web app to a computer vision model and two mobile apps.</p></div></div>
+    <div class="carts">
+      <article class="box cart c1 w2" id="trackexpense">
+        <div class="lab"><span class="art" data-art="coin"></span><span class="date">December 2025</span></div>
+        <div class="cb">
+          <h3>TrackExpense</h3>
+          <p class="who">Full-stack expense tracker web application</p>
+          <ul class="pts">
+            <li>Developed a full-stack expense tracking application with JWT-based authentication, enabling users to securely manage transactions, budgets and financial analytics.</li>
+            <li>Implemented RESTful APIs using Spring Boot for transaction management, budget tracking and category organisation with MySQL database integration.</li>
+            <li>Built an interactive dashboard with Chart.js for data visualisation, with PDF/CSV export for financial reporting.</li>
+            <li>Designed a file upload system for receipt attachments and integrated Spring Mail for password reset emails.</li>
+            <li>Created a responsive frontend using vanilla JavaScript and modern CSS.</li>
+          </ul>
+          <ul class="tags"><li>Java 21</li><li>Spring Boot 3.3</li><li>Spring Security</li><li>Spring Data JPA</li><li>MySQL</li><li>JWT</li><li>Chart.js</li><li>Maven</li><li>Lombok</li></ul>
+        </div>
+      </article>
+      <article class="box cart c2" id="traffic">
+        <div class="lab"><span class="art" data-art="stop"></span><span class="date">August 2025</span></div>
+        <div class="cb">
+          <h3>Malaysia Traffic Sign Detection</h3>
+          <p class="who">YOLOv11 image recognition web app</p>
+          <ul class="pts">
+            <li>Developed a YOLOv11 computer vision system that detects and classifies Malaysian traffic signs in uploaded images.</li>
+            <li>Annotated and augmented custom datasets with Roboflow, reaching 99.5% mAP@50.</li>
+            <li>Trained and deployed the model in Python with real-time inference through a web interface.</li>
+          </ul>
+          <ul class="tags"><li>YOLOv11</li><li>Python</li><li>Roboflow</li><li>OpenCV</li><li>Flask</li></ul>
+        </div>
+      </article>
+      <article class="box cart c3" id="pharmony">
+        <div class="lab"><span class="art" data-art="heart"></span><span class="date">July 2025</span></div>
+        <div class="cb">
+          <h3>PHarmony</h3>
+          <p class="who">Medication and health tracking app for pulmonary hypertension</p>
+          <ul class="pts">
+            <li>Developed a cross-platform app to track medications, monitor vital signs and visualise health trends for pulmonary hypertension patients.</li>
+            <li>Integrated Twilio SMS alerts for abnormal readings and local notifications for medication adherence.</li>
+            <li>Stored readings in real time with Firebase Firestore and charted them.</li>
+          </ul>
+          <ul class="tags"><li>Flutter (Dart)</li><li>Firestore</li><li>Twilio SMS</li><li>Flutter Charts</li></ul>
+        </div>
+      </article>
+      <article class="box cart c4" id="chefbot">
+        <div class="lab"><span class="art" data-art="hat"></span><span class="date">January 2025</span></div>
+        <div class="cb">
+          <h3>ChefBot</h3>
+          <p class="who">AI chatbot for learning Malaysian cuisine</p>
+          <ul class="pts">
+            <li>Developed an AI chatbot that teaches Malaysian recipes in English and Malay with real-time language detection.</li>
+            <li>Added gamified modules (quizzes, trivia, hangman) to boost engagement and track user progress.</li>
+          </ul>
+          <ul class="tags"><li>Flask</li><li>OpenAI GPT-3.5</li><li>langdetect</li><li>SQLAlchemy</li><li>SQLite</li></ul>
+        </div>
+      </article>
+      <article class="box cart c5" id="learnville">
+        <div class="lab"><span class="art" data-art="block"></span><span class="date">January 2025</span></div>
+        <div class="cb">
+          <h3>Learnville</h3>
+          <p class="who">Learning app for children aged 3 to 8</p>
+          <ul class="pts">
+            <li>Developed an Android educational app in Java with Android Studio.</li>
+            <li>Built interactive modules for alphabets, numbers, animals and body parts with a child-friendly UI.</li>
+            <li>Used Firebase to store users, categories, learning items, quiz questions and progress.</li>
+          </ul>
+          <ul class="tags"><li>Java</li><li>Android Studio</li><li>Firebase</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band waves" id="skills">
+  <div class="wrap">
+    <div class="sec-head"><span class="ico" data-art="coin"></span><div><h2>Inventory: what I build with</h2><p>Grouped the way I reach for them: languages first, then the frameworks, data and GIS tools on top.</p></div></div>
+    <div class="inv">
+      <div class="box slots"><h3>Languages</h3><ul class="items"><li>PHP</li><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>Dart</li><li>C++</li><li>SQL</li><li>PowerShell</li><li>HTML/CSS</li></ul></div>
+      <div class="box slots"><h3>Web frameworks</h3><ul class="items"><li>React</li><li>Laravel</li><li>Spring Boot</li><li>Flask</li><li>jQuery</li><li>Tailwind CSS</li></ul></div>
+      <div class="box slots"><h3>Mobile</h3><ul class="items"><li>Flutter</li><li>Android Studio</li><li>Firebase Cloud Messaging</li><li>Codemagic CI</li></ul></div>
+      <div class="box slots"><h3>Databases</h3><ul class="items"><li>PostgreSQL/PostGIS</li><li>Microsoft SQL Server</li><li>MySQL</li><li>SQLite</li><li>Firebase Firestore</li></ul></div>
+      <div class="box slots"><h3>GIS and mapping</h3><ul class="items"><li>PostGIS</li><li>GeoServer</li><li>MapLibre GL</li><li>QGIS/PyQGIS</li><li>QField/QFieldCloud</li><li>ArcGIS</li><li>GDAL/ogr2ogr</li></ul></div>
+      <div class="box slots"><h3>Tools and deployment</h3><ul class="items"><li>Git/GitHub</li><li>Docker</li><li>Postman</li><li>Windows Server/IIS</li><li>LDAP/Active Directory</li><li>Power Automate</li><li>SharePoint Online</li></ul></div>
+      <div class="box slots"><h3>Testing and documents</h3><ul class="items"><li>PHPUnit</li><li>UAT/FAT test scripts</li><li>URS, SRS, SDS</li><li>User manuals in English and Malay</li></ul></div>
+      <div class="box slots"><h3>Data</h3><ul class="items"><li>Power BI</li><li>Microsoft Excel</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grass" id="achievements">
+  <div class="wrap">
+    <div class="sec-head"><span class="ico" data-art="trophy"></span><div><h2>Achievements: Dean's List every semester at UiTM</h2><p>Training grounds, scores and side events.</p></div></div>
+    <div class="ach">
+      <div class="box badge"><span class="art" data-art="trophy"></span><div><h3>Dean's List, six semesters</h3><p>Semester 1 to semester 6, UiTM</p></div></div>
+      <div class="box badge" id="uitm"><span class="art" data-art="cap"></span><div><h3>BSc Computer Science (Hons)</h3><p>Universiti Teknologi MARA (UiTM), Tapah, Perak. October 2022 to February 2026. CGPA 3.74.</p></div></div>
+      <div class="box badge"><span class="art" data-art="cap"></span><div><h3>Kolej Matrikulasi Perak</h3><p>August 2020 to June 2022. CGPA 3.75.</p></div></div>
+      <div class="box badge"><span class="art" data-art="trophy"></span><div><h3>MUET Band 4.5</h3><p>Malaysian University English Test</p></div></div>
+      <div class="box badge"><span class="art" data-art="star"></span><div><h3>Treasurer, SULAM programme</h3><p>Service-Learning Malaysia-University for Society, June 2025</p></div></div>
+      <div class="box badge"><span class="art" data-art="star"></span><div><h3>AI Seminar 2025</h3><p>Participant, Frontiers in Artificial Intelligence, January 2025</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band waves" id="contact">
+  <div class="wrap">
+    <div class="box end">
+      <div><h2>Continue? Send me a message</h2><p>To talk about a role or any of these projects, email is quickest. References are available on request.</p></div>
+      <ul class="links">
+        <li><b>Email</b><a href="mailto:imanalia06@gmail.com">imanalia06@gmail.com</a><button class="btn sm" id="copy" type="button">Copy</button></li>
+        <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/nurimanalia">linkedin.com/in/nurimanalia</a></li>
+        <li><b>GitHub</b><a href="https://github.com/aliaaznl">github.com/aliaaznl</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer class="foot"><p>Nur Iman Alia, 2026. The map is a pixel sketch of real coastlines, not a survey.</p></footer>
+
+<script>
+{
+const PAL={k:'#18181f',w:'#ffffff',r:'#ff4438',y:'#ffc93c',b:'#2f80ed',l:'#cfd6e4'};
+const ART={
+flag:[".kkkkkkkk.",".krrrrrrrk",".krwwrrrrk",".krrrrrrrk",".kkkkkkkkk",".k........",".k........",".k........","kkk......."],
+coin:["...kkkk...",".kkyyyykk.",".kywyyyyk.","kywykkyyyk","kyyykyyyyk","kyyykyyyyk","kyyykkyyyk",".kyyyyyyk.",".kkyyyykk.","...kkkk..."],
+stop:["...kkkk...","..krrrrk..",".krrrrrrk.","krrrrrrrrk","krwwwwwwrk","krwwwwwwrk","krrrrrrrrk",".krrrrrrk.","..krrrrk..","...kkkk..."],
+heart:[".kk...kk.","krrk.krrk","krwrkrrrk","krrrrrrrk",".krrrrrk.","..krrrk..","...krk...","....k...."],
+hat:["..kk.kk..",".kwwkwwk.","kwwwwwwwk","kwwwwwwwk",".kwwwwwk.","..kwwwk..","..klllk..","..kwwwk..","..kkkkk.."],
+block:["kkkkkkkkk","kbbbbbbbk","kbbbwbbbk","kbbwbwbbk","kbwbbbwbk","kbwwwwwbk","kbwbbbwbk","kbbbbbbbk","kkkkkkkkk"],
+trophy:["kkkkkkkkkk","kykwyyykyk","kykwyyykyk","kkkyyyykkk","..kyyyyk..","...kyyk...","....kk....","...kyyk...","..kkkkkk.."],
+cap:["....kk....","..kkbbkk..","kkbbbbbbkk","..kkbbkky.","..kbbbbky.","..kkkkkk.y"],
+star:["....k....","...kyk...","kkkyyykkk","kyyywyyyk",".kyyyyyk.","..kyyyk..",".kyykyyk.",".kyk.kyk.",".kk...kk."],
+arrow:["kkkkkkk","kwwwwwk",".kwwwk.","..kwk..","...k..."]};
+const spr=n=>{const a=ART[n];const w=Math.max(...a.map(r=>r.length));let s='';
+  a.forEach((row,y)=>{let x=0;while(x<row.length){const ch=row[x];if(ch==='.'){x++;continue}let e=x;while(row[e+1]===ch)e++;s+=`<rect x="${x}" y="${y}" width="${e-x+1}" height="1" fill="${PAL[ch]}"/>`;x=e+1}});
+  return `<svg viewBox="0 0 ${w} ${a.length}" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`};
+for(const el of document.querySelectorAll('[data-art]'))el.innerHTML=spr(el.dataset.art);
+
+/* coastlines as [longitude, latitude] */
+const MY=[[100.13,6.42],[100.19,6.72],[100.38,6.55],[100.62,6.45],[100.85,6.25],[100.98,5.95],[101.05,5.72],[101.3,5.78],[101.55,5.92],[101.8,5.78],[101.97,6.0],[102.1,6.24],[102.35,6.15],[102.6,5.85],[103.0,5.55],[103.15,5.33],[103.42,4.85],[103.45,4.25],[103.35,3.82],[103.45,3.5],[103.45,2.95],[103.75,2.5],[104.0,2.1],[104.25,1.6],[104.2,1.4],[103.8,1.45],[103.52,1.27],[103.3,1.55],[102.93,1.85],[102.57,2.05],[102.2,2.22],[101.8,2.5],[101.4,2.95],[101.2,3.4],[100.95,3.75],[100.7,4.1],[100.58,4.4],[100.55,4.75],[100.4,5.05],[100.35,5.45],[100.33,5.9],[100.3,6.15]];
+const ISL=[[[100.18,5.47],[100.32,5.48],[100.33,5.28],[100.2,5.27]],[[99.65,6.42],[99.92,6.45],[99.93,6.25],[99.7,6.25]]];
+const FOG=[
+  [[100.0,7.1],[100.19,6.72],[100.38,6.55],[100.62,6.45],[100.85,6.25],[100.98,5.95],[101.05,5.72],[101.3,5.78],[101.55,5.92],[101.8,5.78],[101.97,6.0],[102.1,6.24],[101.82,6.45],[101.3,6.88],[101.2,7.1]],
+  [[99.5,3.3],[99.95,2.95],[100.4,2.45],[100.85,2.15],[101.45,1.7],[102.05,1.5],[102.5,1.15],[102.9,0.9],[99.5,0.9]],
+  [[103.62,1.42],[104.02,1.43],[103.99,1.27],[103.65,1.25]]];
+const inP=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const ds=(x,y,a,b,c,d)=>{const vx=c-a,vy=d-b,t=Math.max(0,Math.min(1,((x-a)*vx+(y-b)*vy)/(vx*vx+vy*vy)));return Math.hypot(x-a-t*vx,y-b-t*vy)};
+const X0=99.6,Y1=6.9,NC=48,NR=58;
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const G=[];
+for(let r=0;r<NR;r++){const row=[];for(let c=0;c<NC;c++){const x=X0+(c+.5)/10,y=Y1-(r+.5)/10;row.push([MY,...ISL].some(p=>inP(x,y,p))?'L':FOG.some(p=>inP(x,y,p))?'F':'.')}G.push(row)}
+const at=(r,c)=>(G[r]&&G[r][c])||'.';
+for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){if(G[r][c]!=='L')continue;const x=X0+(c+.5)/10,y=Y1-(r+.5)/10;
+  if([at(r-1,c),at(r+1,c),at(r,c-1),at(r,c+1)].includes('.'))G[r][c]='S';
+  else if(ds(x,y,101.15,5.75,101.85,2.95)<.2||ds(x,y,102.35,4.75,102.95,4.5)<.14)G[r][c]='M';
+  else if(rnd()<.09)G[r][c]='T'}
+
+const PINS=[
+  {id:'kulim',n:'Kulim Hi-Tech',x:100.56,y:5.37,s:'r',a:'flag'},
+  {id:'taiping',n:'Taiping',x:100.73,y:4.85,s:'l',a:'flag'},
+  {id:'ipoh',n:'Ipoh',x:101.08,y:4.6,s:'r',a:'flag'},
+  {id:'uitm',n:'UiTM Tapah',x:101.26,y:4.2,s:'l',a:'cap'},
+  {id:'risda',n:'RISDA, Kuala Lumpur',x:101.69,y:3.14,s:'r',a:'flag'}];
+const svg=document.getElementById('mapsvg'),fig=svg.parentNode,pinBox=document.getElementById('pins');
+pinBox.innerHTML=PINS.map(p=>`<a class="pin ${p.s}" href="#${p.id}" data-id="${p.id}"><span class="sp">${spr(p.a)}</span><span class="nm">${p.n}</span></a>`).join('')+`<span class="arrow" aria-hidden="true">${spr('arrow')}</span>`;
+let act='taiping';
+const mv=()=>{const a=pinBox.querySelector(`[data-id="${act}"]`),ar=pinBox.querySelector('.arrow');if(!a)return;ar.style.left=a.style.left;ar.style.top=a.style.top;for(const b of pinBox.querySelectorAll('.pin'))b.classList.toggle('on',b===a)};
+const FILL={S:'var(--sand)',L:'var(--grass)',T:'var(--grass)',M:'var(--forest)'};
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const t=Math.max(4,Math.floor(Math.min(W/NC,H/NR))),ox=Math.round((W-NC*t)/2),oy=Math.round((H-NR*t)/2);
+  const P=(x,y)=>[ox+(x-X0)*10*t,oy+(Y1-y)*10*t],R=v=>Math.round(v);
+  const o=Math.max(2,R(t*.4)),e=Math.max(1,R(t*.2));let sh='',fg='',ld='',dec='',pk='';
+  for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const v=G[r][c];if(v==='.')continue;const x=ox+c*t,y=oy+r*t;
+    sh+=`<rect x="${x+o}" y="${y+o}" width="${t}" height="${t}"/>`;
+    if(v==='F'){fg+=`<rect x="${x}" y="${y}" width="${t}" height="${t}"/>`;continue}
+    ld+=`<rect x="${x}" y="${y}" width="${t}" height="${t}" fill="${FILL[v]}"/>`;
+    if(at(r-1,c)==='.')dec+=`<rect x="${x}" y="${y}" width="${t}" height="${e}" fill="var(--lite)"/>`;
+    if(v==='T')dec+=`<rect x="${R(x+t*.2)}" y="${R(y+t*.1)}" width="${R(t*.6)}" height="${R(t*.5)}" fill="var(--forest)"/><rect x="${R(x+t*.42)}" y="${R(y+t*.6)}" width="${Math.max(1,R(t*.16))}" height="${R(t*.3)}" fill="#7a4a22"/>`;
+    if(v==='M'&&(r+c)%3===0){const m=x+t/2,top=y-t*.5,b=y+t;pk+=`<polygon points="${x-t*.5},${b} ${m},${top} ${x+t*1.5},${b}" fill="var(--rock)"/><polygon points="${m},${top} ${x+t*1.5},${b} ${m},${b}" fill="var(--rockd)"/><polygon points="${m-t*.25},${top+t*.38} ${m},${top} ${m+t*.25},${top+t*.38}" fill="#fff"/>`}}
+  const route=PINS.map(p=>P(p.x,p.y).map(R).join(',')).join(' ');
+  svg.innerHTML=`<g fill="var(--shade)">${sh}</g><g fill="var(--fog)">${fg}</g>${ld}${dec}${pk}<polyline points="${route}" fill="none" stroke="var(--lite)" stroke-width="${Math.max(2,R(t*.3))}" stroke-dasharray="${R(t*.5)} ${R(t*.6)}"/>`;
+  const fb=fig.getBoundingClientRect();
+  for(const a of pinBox.querySelectorAll('.pin')){const p=PINS.find(q=>q.id===a.dataset.id),[x,y]=P(p.x,p.y);a.style.left=R(x)+'px';a.style.top=R(y)+'px';a.className='pin '+p.s;
+    const nb=a.querySelector('.nm').getBoundingClientRect();if(nb.left<fb.left+4)a.className='pin r';else if(nb.right>fb.right-4)a.className='pin l'}
+  mv()};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const pick=e=>{const a=e.target.closest('.pin');if(a){act=a.dataset.id;mv()}};
+pinBox.addEventListener('pointerover',pick);pinBox.addEventListener('focusin',pick);
+
+const cb=document.getElementById('copy');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('imanalia06@gmail.com');cb.textContent='Copied'}catch(err){cb.textContent='Select it to copy'}setTimeout(()=>{cb.textContent='Copy'},2200)});
+}
+</script>
+</body>
+</html>
