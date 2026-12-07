@@ -16,17 +16,19 @@
 --pagesand:light-dark(#f6e3a6,#2e2817);
 --card:light-dark(#fffdf6,#1a2036);--ink:light-dark(#18181f,#f2eee3);--soft:light-dark(#4a4a58,#c4c0b4);
 --edge:light-dark(#18181f,#e9e3d3);--tag:light-dark(#e6effc,#26304d);
---ongrass:light-dark(#0f1f0e,#f2eee3);--onsand:light-dark(#2a200c,#f2eee3);--coral:#ff5a4f}
+--ongrass:light-dark(#0f1f0e,#f2eee3);--onsand:light-dark(#2a200c,#f2eee3);--coral:#ff5a4f;
+--hud:56px;--pad:clamp(20px,4vh,48px);--gap:clamp(16px,2.6vh,28px)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Pixelify Sans',system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4vw,44px);font-weight:700}
-h3{font-size:24px;font-weight:700}
+h2{font-size:clamp(28px,min(4vw,4.8vh),44px);font-weight:700}
+h3{font-size:clamp(20px,3vh,24px);font-weight:700}
 svg{display:block;width:100%;height:auto}
-a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+a:focus-visible,button:focus-visible,[role=tabpanel]:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .waves{background-color:var(--sea);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' fill-opacity='.16'%3E%3Crect x='8' y='12' width='12' height='3'/%3E%3Crect x='20' y='9' width='6' height='3'/%3E%3Crect x='58' y='44' width='12' height='3'/%3E%3Crect x='70' y='41' width='6' height='3'/%3E%3C/g%3E%3C/svg%3E");color:#fff}
@@ -40,26 +42,36 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
 .btn.alt{background:#fff}
 .btn.sm{min-height:40px;padding:0 14px;font-size:16px}
 /* HUD */
-.hud{background:#18181f;color:#fff;display:flex;align-items:center;gap:16px;padding:6px max(5vw,16px)}
+.hud{background:#18181f;color:#fff;display:flex;align-items:center;gap:16px;padding:6px max(5vw,16px);min-height:var(--hud)}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 20px 'Pixelify Sans',sans-serif;flex:none;min-height:44px}
 .logo span{width:24px}
 .scroll{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
 .scroll a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;color:#fff;text-decoration:none;font:600 17px 'Pixelify Sans',sans-serif}
 .scroll a:hover{color:var(--coral)}
-@media(min-width:900px){.hud{position:sticky;top:0;z-index:9}}
 @media(max-width:600px){.hud{flex-wrap:wrap;gap:0}.scroll{margin-left:0;width:100%}}
+/* one screen per section on desktop: each section fills the window below the HUD */
+@media(min-width:900px){
+  html{scroll-padding-top:var(--hud);scroll-snap-type:y proximity}
+  .hud{position:sticky;top:0;z-index:9;height:var(--hud)}
+  .page{min-height:calc(100vh - var(--hud));min-height:calc(100svh - var(--hud));display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+  .page>.wrap{width:100%}
+  .band.page,.last>.band{padding-block:var(--pad)}
+  .last>.band{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .last>.band>.wrap{width:100%}
+}
 /* hero */
-.hero-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:center}
-.player{padding:clamp(22px,3vw,36px)}
-.player h1{font-size:clamp(44px,6vw,76px);font-weight:700;line-height:1}
-.full{font:500 17px 'Pixelify Sans',sans-serif;color:var(--soft);margin:8px 0 16px}
-.stats{display:grid;gap:8px;margin:18px 0 22px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.player{padding:clamp(20px,3.4vh,34px) clamp(22px,2.6vw,34px)}
+.player h1{font-size:clamp(40px,min(4.6vw,7.5vh),64px);font-weight:700;line-height:1}
+.full{font:500 17px 'Pixelify Sans',sans-serif;color:var(--soft);margin:8px 0 clamp(10px,1.8vh,16px)}
+.stats{display:grid;gap:8px;margin:clamp(12px,2vh,18px) 0 clamp(14px,2.4vh,22px)}
 .stats div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding-top:8px;border-top:2px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
 .stats dt{font:600 16px 'Pixelify Sans',sans-serif;color:var(--soft)}
 .stats dd{margin:0}
 .cta{display:flex;flex-wrap:wrap;gap:16px}
-.hint{margin:18px 0 0;font-size:14px;color:var(--soft)}
+.hint{margin:clamp(12px,2vh,18px) 0 0;font-size:14px;color:var(--soft)}
 .fig{position:relative;min-height:clamp(440px,62vw,640px)}
+@media(min-width:900px){.fig{min-height:400px;height:min(720px,calc(100vh - var(--hud) - 2*var(--pad)));height:min(720px,calc(100svh - var(--hud) - 2*var(--pad)))}}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .pins{position:absolute;inset:0}
 .pin{position:absolute;width:44px;height:44px;transform:translate(-12px,-40px);text-decoration:none;color:var(--ink)}
@@ -73,43 +85,58 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
 @media(prefers-reduced-motion:reduce){.arrow{animation:none}html{scroll-behavior:auto}}
 @media(max-width:680px){.hero-grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}}
 /* sections */
-.sec-head{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:34px;max-width:900px}
-.sec-head .ico{width:48px;margin-top:2px}
-.sec-head p{margin:10px 0 0;max-width:70ch}
-.quests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.quest{padding:22px 24px}
+.sec-head{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:clamp(16px,3vh,32px);max-width:1100px}
+.sec-head .ico{width:42px;margin-top:2px}
+.sec-head p{margin:6px 0 0;max-width:110ch}
+/* quest log: a list of tabs beside one open panel */
+.log{display:grid;grid-template-columns:clamp(200px,21vw,270px) minmax(0,1fr);gap:var(--gap);align-items:start}
+.tabs{display:grid;gap:14px;padding:4px}
+.tab{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:10px 14px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:0;cursor:pointer;box-shadow:0 -3px 0 var(--edge),0 3px 0 var(--edge),-3px 0 0 var(--edge),3px 0 0 var(--edge),5px 6px 0 1px rgba(0,0,0,.22)}
+.tab:hover{transform:translate(-2px,-2px)}
+.tab[aria-selected=true]{background:var(--coral);color:#18181f}
+.tab .ti{width:24px;flex:none}
+.tab .chip{display:grid;place-items:center;width:38px;height:38px;flex:none;box-shadow:inset 0 0 0 2px #18181f}
+.tab .chip span{width:24px}
+.tab b{display:block;font:700 18px/1.1 'Pixelify Sans',sans-serif}
+.tab small{display:block;margin-top:3px;font-size:14px;line-height:1.2;color:var(--soft)}
+.tab[aria-selected=true] small{color:#18181f}
+@media(max-width:760px){.log{grid-template-columns:minmax(0,1fr)}.tabs{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 14px}.tab{flex:none;width:auto;max-width:240px}}
+.quest{padding:clamp(16px,2.6vh,22px) 24px}
 .stage{display:inline-flex;align-items:center;gap:8px;font:600 15px 'Pixelify Sans',sans-serif;background:var(--coral);color:#18181f;padding:4px 10px}
 .stage span{width:16px}
-.quest h3{margin:12px 0 4px}
-.who{color:var(--soft);margin:0 0 12px;font-size:15px}
-.pts{margin:0 0 18px;padding-left:20px;list-style:square}
-.pts li{margin:6px 0}
+.quest h3{margin:10px 0 4px}
+.who{color:var(--soft);margin:0 0 clamp(6px,1.2vh,12px);font-size:15px}
+.pts{margin:0 0 clamp(12px,2vh,18px);padding-left:20px;list-style:square}
+.pts li{margin:clamp(3px,.6vh,6px) 0}
 .pts li::marker{color:var(--coral)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
 .tags li{font:500 14px/1 'Pixelify Sans',sans-serif;padding:6px 8px;background:var(--tag);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--edge) 30%,transparent)}
-.ids{margin-top:36px}
-@media(min-width:980px){.ids .pts{columns:2;column-gap:36px}.ids .pts li{break-inside:avoid;margin-top:0}}
-@media(max-width:860px){.quests{grid-template-columns:minmax(0,1fr)}}
-.carts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .cart{display:flex;flex-direction:column}
 .lab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:4px solid var(--edge);color:#18181f}
 .lab .art{width:60px}
 .lab .date{font:600 16px 'Pixelify Sans',sans-serif}
-.c1 .lab{background:#ffc93c}.c2 .lab{background:#ff9a8c}.c3 .lab{background:#ffb8cc}.c4 .lab{background:#ffbe73}.c5 .lab{background:#9cc8ff}
-.cb{padding:18px 22px 22px}
+.c1 .lab,.c1 .chip{background:#ffc93c}.c2 .lab,.c2 .chip{background:#ff9a8c}.c3 .lab,.c3 .chip{background:#ffb8cc}.c4 .lab,.c4 .chip{background:#ffbe73}.c5 .lab,.c5 .chip{background:#9cc8ff}
+.cb{padding:clamp(14px,2.4vh,20px) 22px clamp(16px,2.6vh,22px)}
 .cb h3{margin-bottom:4px}
-.w2{grid-column:span 2}
-@media(min-width:981px){.w2{flex-direction:row}.w2 .lab{flex-direction:column;justify-content:center;border-bottom:0;border-right:4px solid var(--edge);min-width:170px}.w2 .lab .art{width:84px}.w2 .pts{columns:2;column-gap:32px}.w2 .pts li{break-inside:avoid;margin-top:0}}
-@media(max-width:980px){.carts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.carts{grid-template-columns:minmax(0,1fr)}.w2{grid-column:auto}}
-.inv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.slots{padding:18px 20px 20px}
-.slots h3{font-size:20px;margin-bottom:14px}
+@media(min-width:621px){.cart{flex-direction:row}.cart .lab{flex-direction:column;justify-content:center;border-bottom:0;border-right:4px solid var(--edge);min-width:160px}.cart .lab .art{width:84px}.cb{flex:1}}
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.slots{padding:clamp(14px,2.2vh,18px) 20px clamp(16px,2.4vh,20px)}
+.slots h3{font-size:20px;margin-bottom:clamp(8px,1.6vh,14px)}
 .items{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
 .items li{padding:7px 10px;background:var(--tag);font-size:15px;line-height:1.2;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--edge) 30%,transparent)}
-@media(max-width:1060px){.inv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){.inv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* short laptop screens: tighten type so each section still fits one screen */
+@media(min-width:900px) and (max-height:760px),(min-width:900px) and (max-width:1180px){
+  :root{--pad:clamp(14px,3vh,24px)}
+  body{font-size:15px;line-height:1.5}
+  .who,.sec-head p{font-size:14px}
+  .tags li{padding:5px 7px;font-size:13px}
+  .items{gap:6px}.items li{padding:5px 9px;font-size:14px}
+  .tabs{gap:12px}.tab{padding:8px 12px}
+}
+@media(min-width:900px) and (max-height:640px){.sec-head p{display:none}.sec-head{align-items:center}}
 @media(max-width:560px){.inv{grid-template-columns:minmax(0,1fr)}}
-.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .badge{display:flex;gap:16px;padding:18px 20px;align-items:flex-start}
 .badge .art{width:48px;flex:none}
 .badge h3{font-size:20px;margin:2px 0 6px}
@@ -135,7 +162,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
   </nav>
 </header>
 
-<section class="band waves" id="map">
+<section class="band waves page" id="map">
   <div class="wrap hero-grid">
     <div class="box player">
       <h1>Nur Iman Alia</h1>
@@ -153,11 +180,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
   </div>
 </section>
 
-<section class="band grass" id="quests">
+<section class="band grass page" id="quests">
   <div class="wrap">
     <div class="sec-head"><span class="ico" data-art="flag"></span><div><h2>Main quests: GIS for three councils and RISDA</h2><p>All at Geoinfo Services, built with React 18, TypeScript, Laravel 13, Flutter (Dart), PostgreSQL/PostGIS, Microsoft SQL Server, GeoServer (WMS/WFS/REST), MapLibre GL, QGIS/QField, ArcGIS, Firebase and Tailwind CSS.</p></div></div>
-    <div class="quests">
-      <article class="box quest" id="taiping">
+    <div class="log" data-tabs>
+      <div class="tabs" role="tablist" aria-label="Quests" aria-orientation="vertical">
+        <button class="tab" type="button" role="tab" id="t-taiping" aria-controls="taiping" aria-selected="true"><span class="ti" data-art="flag"></span><span><b>GIS Taiping</b><small>Taiping, Perak</small></span></button>
+        <button class="tab" type="button" role="tab" id="t-kulim" aria-controls="kulim" aria-selected="false" tabindex="-1"><span class="ti" data-art="flag"></span><span><b>GIS Kulim Hi-Tech</b><small>Kulim, Kedah</small></span></button>
+        <button class="tab" type="button" role="tab" id="t-ipoh" aria-controls="ipoh" aria-selected="false" tabindex="-1"><span class="ti" data-art="flag"></span><span><b>GIS MBI</b><small>Ipoh, Perak</small></span></button>
+        <button class="tab" type="button" role="tab" id="t-risda" aria-controls="risda" aria-selected="false" tabindex="-1"><span class="ti" data-art="flag"></span><span><b>RISDA SmartMap</b><small>Kuala Lumpur, nationwide</small></span></button>
+        <button class="tab" type="button" role="tab" id="t-ids" aria-controls="ids" aria-selected="false" tabindex="-1"><span class="ti" data-art="flag"></span><span><b>IDS Medical Systems</b><small>Intern, 2025 to 2026</small></span></button>
+      </div>
+      <article class="box quest" id="taiping" role="tabpanel" aria-labelledby="t-taiping" tabindex="0">
         <span class="stage"><span data-art="flag"></span>Taiping, Perak</span>
         <h3>GIS Taiping</h3>
         <p class="who">Majlis Perbandaran Taiping (MPT)</p>
@@ -170,7 +204,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
         </ul>
         <ul class="tags"><li>React</li><li>TypeScript</li><li>Laravel</li><li>PostGIS</li><li>GeoServer</li><li>LDAP</li><li>Windows Server IIS</li></ul>
       </article>
-      <article class="box quest" id="kulim">
+      <article class="box quest" id="kulim" role="tabpanel" aria-labelledby="t-kulim" tabindex="0" hidden>
         <span class="stage"><span data-art="flag"></span>Kulim, Kedah</span>
         <h3>GIS Kulim Hi-Tech</h3>
         <p class="who">Kulim Hi-Tech Park Local Authority (PBT Kulim Hi-Tech)</p>
@@ -183,7 +217,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
         </ul>
         <ul class="tags"><li>Laravel</li><li>React</li><li>PostGIS</li><li>QGIS / PyQGIS</li><li>QFieldCloud</li><li>go2rtc</li><li>GeoServer SLD</li><li>PowerShell</li></ul>
       </article>
-      <article class="box quest" id="ipoh">
+      <article class="box quest" id="ipoh" role="tabpanel" aria-labelledby="t-ipoh" tabindex="0" hidden>
         <span class="stage"><span data-art="flag"></span>Ipoh, Perak</span>
         <h3>GIS MBI</h3>
         <p class="who">Majlis Bandaraya Ipoh (MBI)</p>
@@ -195,7 +229,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
         </ul>
         <ul class="tags"><li>Laravel Artisan</li><li>GDAL / ogr2ogr</li><li>PostGIS</li><li>GeoServer REST</li><li>MS1759</li></ul>
       </article>
-      <article class="box quest" id="risda">
+      <article class="box quest" id="risda" role="tabpanel" aria-labelledby="t-risda" tabindex="0" hidden>
         <span class="stage"><span data-art="flag"></span>Nationwide, from Kuala Lumpur</span>
         <h3>RISDA SmartMap</h3>
         <p class="who">Rubber Industry Smallholders Development Authority (RISDA)</p>
@@ -208,27 +242,34 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
         </ul>
         <ul class="tags"><li>Laravel 13</li><li>SQL Server</li><li>ArcGIS</li><li>Flutter</li><li>Firebase</li><li>Codemagic CI</li><li>PHPUnit</li></ul>
       </article>
+      <article class="box quest" id="ids" role="tabpanel" aria-labelledby="t-ids" tabindex="0" hidden>
+        <span class="stage"><span data-art="flag"></span>Earlier quest: September 2025 to January 2026</span>
+        <h3>Process Automation Engineer Intern</h3>
+        <p class="who">IDS Medical Systems (M) Sdn. Bhd.</p>
+        <ul class="pts">
+          <li>Built and maintained online form automation solutions using JavaScript and Power Automate, leveraging SharePoint REST APIs for dynamic CRUD operations to manage end-to-end lifecycle states.</li>
+          <li>Implemented sequential approval workflows with configurable routing and automated status updates for full traceability.</li>
+          <li>Developed automated email notification logic in Power Automate to ensure timely handoffs and reduce reliance on manual follow-ups.</li>
+          <li>Designed reusable frontend templates so non-technical staff could maintain forms without a developer, keeping the user experience consistent.</li>
+        </ul>
+        <ul class="tags"><li>JavaScript</li><li>jQuery</li><li>HTML/CSS</li><li>Power Automate</li><li>SharePoint Online (Lists)</li><li>RESTful APIs</li></ul>
+      </article>
     </div>
-    <article class="box quest ids" id="ids">
-      <span class="stage"><span data-art="flag"></span>Earlier quest: September 2025 to January 2026</span>
-      <h3>Process Automation Engineer Intern</h3>
-      <p class="who">IDS Medical Systems (M) Sdn. Bhd.</p>
-      <ul class="pts">
-        <li>Built and maintained online form automation solutions using JavaScript and Power Automate, leveraging SharePoint REST APIs for dynamic CRUD operations to manage end-to-end lifecycle states.</li>
-        <li>Implemented sequential approval workflows with configurable routing and automated status updates for full traceability.</li>
-        <li>Developed automated email notification logic in Power Automate to ensure timely handoffs and reduce reliance on manual follow-ups.</li>
-        <li>Designed reusable frontend templates so non-technical staff could maintain forms without a developer, keeping the user experience consistent.</li>
-      </ul>
-      <ul class="tags"><li>JavaScript</li><li>jQuery</li><li>HTML/CSS</li><li>Power Automate</li><li>SharePoint Online (Lists)</li><li>RESTful APIs</li></ul>
-    </article>
   </div>
 </section>
 
-<section class="band sand" id="side">
+<section class="band sand page" id="side">
   <div class="wrap">
     <div class="sec-head"><span class="ico" data-art="star"></span><div><h2>Side quests: five apps across AI, health, finance and learning</h2><p>Hands-on projects, from a Spring Boot web app to a computer vision model and two mobile apps.</p></div></div>
-    <div class="carts">
-      <article class="box cart c1 w2" id="trackexpense">
+    <div class="log" data-tabs>
+      <div class="tabs" role="tablist" aria-label="Side quests" aria-orientation="vertical">
+        <button class="tab c1" type="button" role="tab" id="t-trackexpense" aria-controls="trackexpense" aria-selected="true"><span class="chip"><span data-art="coin"></span></span><span><b>TrackExpense</b><small>December 2025</small></span></button>
+        <button class="tab c2" type="button" role="tab" id="t-traffic" aria-controls="traffic" aria-selected="false" tabindex="-1"><span class="chip"><span data-art="stop"></span></span><span><b>Malaysia Traffic Sign Detection</b><small>August 2025</small></span></button>
+        <button class="tab c3" type="button" role="tab" id="t-pharmony" aria-controls="pharmony" aria-selected="false" tabindex="-1"><span class="chip"><span data-art="heart"></span></span><span><b>PHarmony</b><small>July 2025</small></span></button>
+        <button class="tab c4" type="button" role="tab" id="t-chefbot" aria-controls="chefbot" aria-selected="false" tabindex="-1"><span class="chip"><span data-art="hat"></span></span><span><b>ChefBot</b><small>January 2025</small></span></button>
+        <button class="tab c5" type="button" role="tab" id="t-learnville" aria-controls="learnville" aria-selected="false" tabindex="-1"><span class="chip"><span data-art="block"></span></span><span><b>Learnville</b><small>January 2025</small></span></button>
+      </div>
+      <article class="box cart c1" id="trackexpense" role="tabpanel" aria-labelledby="t-trackexpense" tabindex="0">
         <div class="lab"><span class="art" data-art="coin"></span><span class="date">December 2025</span></div>
         <div class="cb">
           <h3>TrackExpense</h3>
@@ -243,7 +284,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
           <ul class="tags"><li>Java 21</li><li>Spring Boot 3.3</li><li>Spring Security</li><li>Spring Data JPA</li><li>MySQL</li><li>JWT</li><li>Chart.js</li><li>Maven</li><li>Lombok</li></ul>
         </div>
       </article>
-      <article class="box cart c2" id="traffic">
+      <article class="box cart c2" id="traffic" role="tabpanel" aria-labelledby="t-traffic" tabindex="0" hidden>
         <div class="lab"><span class="art" data-art="stop"></span><span class="date">August 2025</span></div>
         <div class="cb">
           <h3>Malaysia Traffic Sign Detection</h3>
@@ -256,7 +297,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
           <ul class="tags"><li>YOLOv11</li><li>Python</li><li>Roboflow</li><li>OpenCV</li><li>Flask</li></ul>
         </div>
       </article>
-      <article class="box cart c3" id="pharmony">
+      <article class="box cart c3" id="pharmony" role="tabpanel" aria-labelledby="t-pharmony" tabindex="0" hidden>
         <div class="lab"><span class="art" data-art="heart"></span><span class="date">July 2025</span></div>
         <div class="cb">
           <h3>PHarmony</h3>
@@ -269,7 +310,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
           <ul class="tags"><li>Flutter (Dart)</li><li>Firestore</li><li>Twilio SMS</li><li>Flutter Charts</li></ul>
         </div>
       </article>
-      <article class="box cart c4" id="chefbot">
+      <article class="box cart c4" id="chefbot" role="tabpanel" aria-labelledby="t-chefbot" tabindex="0" hidden>
         <div class="lab"><span class="art" data-art="hat"></span><span class="date">January 2025</span></div>
         <div class="cb">
           <h3>ChefBot</h3>
@@ -281,7 +322,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
           <ul class="tags"><li>Flask</li><li>OpenAI GPT-3.5</li><li>langdetect</li><li>SQLAlchemy</li><li>SQLite</li></ul>
         </div>
       </article>
-      <article class="box cart c5" id="learnville">
+      <article class="box cart c5" id="learnville" role="tabpanel" aria-labelledby="t-learnville" tabindex="0" hidden>
         <div class="lab"><span class="art" data-art="block"></span><span class="date">January 2025</span></div>
         <div class="cb">
           <h3>Learnville</h3>
@@ -298,7 +339,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
   </div>
 </section>
 
-<section class="band waves" id="skills">
+<section class="band waves page" id="skills">
   <div class="wrap">
     <div class="sec-head"><span class="ico" data-art="coin"></span><div><h2>Inventory: what I build with</h2><p>Grouped the way I reach for them: languages first, then the frameworks, data and GIS tools on top.</p></div></div>
     <div class="inv">
@@ -314,7 +355,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
   </div>
 </section>
 
-<section class="band grass" id="achievements">
+<section class="band grass page" id="achievements">
   <div class="wrap">
     <div class="sec-head"><span class="ico" data-art="trophy"></span><div><h2>Achievements: Dean's List every semester at UiTM</h2><p>Training grounds, scores and side events.</p></div></div>
     <div class="ach">
@@ -328,6 +369,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
   </div>
 </section>
 
+<div class="page last">
 <section class="band waves" id="contact">
   <div class="wrap">
     <div class="box end">
@@ -341,6 +383,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offs
   </div>
 </section>
 <footer class="foot"><p>Nur Iman Alia, 2026. The map is a pixel sketch of real coastlines, not a survey.</p></footer>
+</div>
 
 <script>
 {
@@ -411,6 +454,19 @@ const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
 const ro=new ResizeObserver(draw);ro.observe(fig);
 const pick=e=>{const a=e.target.closest('.pin');if(a){act=a.dataset.id;mv()}};
 pinBox.addEventListener('pointerover',pick);pinBox.addEventListener('focusin',pick);
+
+/* quest logs: one tab open at a time, arrow keys move between tabs */
+const select=(tab,focus)=>{for(const t of tab.closest('[role=tablist]').querySelectorAll('[role=tab]')){const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on}if(focus)tab.focus()};
+for(const list of document.querySelectorAll('[role=tablist]')){const tabs=[...list.querySelectorAll('[role=tab]')];
+  list.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t)select(t)});
+  list.addEventListener('keydown',e=>{const i=tabs.indexOf(e.target);if(i<0)return;const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+    const j=k?(i+k+tabs.length)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(j<0)return;e.preventDefault();select(tabs[j],true)})}
+/* a link to a quest (the map flags) opens its tab and brings its whole section into view */
+const reveal=id=>{const p=id&&document.getElementById(id);if(!p||p.getAttribute('role')!=='tabpanel')return false;
+  select(document.getElementById(p.getAttribute('aria-labelledby')));p.closest('section').scrollIntoView();return true};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&reveal(decodeURIComponent(a.hash.slice(1)))){e.preventDefault();history.pushState(null,'',a.hash)}});
+addEventListener('popstate',()=>reveal(decodeURIComponent(location.hash.slice(1))));
+reveal(decodeURIComponent(location.hash.slice(1)));
 
 const cb=document.getElementById('copy');
 cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('imanalia06@gmail.com');cb.textContent='Copied'}catch(err){cb.textContent='Select it to copy'}setTimeout(()=>{cb.textContent='Copy'},2200)});
